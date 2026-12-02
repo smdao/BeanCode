@@ -1,0 +1,63 @@
+using System.Text.Json.Serialization;
+
+namespace BeanCode.Harness.Core.Tools;
+
+/// <summary>
+/// A type-safe enum for tool-related errors (<c>utils/tool-error-type.ts</c>). The wire strings are the
+/// upstream values verbatim.
+/// </summary>
+public enum ToolErrorType
+{
+    [JsonStringEnumMemberName("invalid_tool_params")] InvalidToolParams,
+    [JsonStringEnumMemberName("unknown")] Unknown,
+    [JsonStringEnumMemberName("unhandled_exception")] UnhandledException,
+    [JsonStringEnumMemberName("tool_not_registered")] ToolNotRegistered,
+    [JsonStringEnumMemberName("execution_failed")] ExecutionFailed,
+    [JsonStringEnumMemberName("execution_timeout")] ExecutionTimeout,
+    [JsonStringEnumMemberName("execution_denied")] ExecutionDenied,
+    [JsonStringEnumMemberName("file_not_found")] FileNotFound,
+    [JsonStringEnumMemberName("file_write_failure")] FileWriteFailure,
+    [JsonStringEnumMemberName("read_content_failure")] ReadContentFailure,
+    [JsonStringEnumMemberName("attempt_to_create_existing_file")] AttemptToCreateExistingFile,
+    [JsonStringEnumMemberName("file_too_large")] FileTooLarge,
+    [JsonStringEnumMemberName("permission_denied")] PermissionDenied,
+    [JsonStringEnumMemberName("no_space_left")] NoSpaceLeft,
+    [JsonStringEnumMemberName("target_is_directory")] TargetIsDirectory,
+    [JsonStringEnumMemberName("path_not_in_workspace")] PathNotInWorkspace,
+    [JsonStringEnumMemberName("search_path_not_found")] SearchPathNotFound,
+    [JsonStringEnumMemberName("search_path_not_a_directory")] SearchPathNotADirectory,
+    [JsonStringEnumMemberName("edit_preparation_failure")] EditPreparationFailure,
+    [JsonStringEnumMemberName("edit_no_occurrence_found")] EditNoOccurrenceFound,
+    [JsonStringEnumMemberName("edit_expected_occurrence_mismatch")] EditExpectedOccurrenceMismatch,
+    [JsonStringEnumMemberName("edit_no_change")] EditNoChange,
+    [JsonStringEnumMemberName("edit_no_change_llm_judgement")] EditNoChangeLlmJudgement,
+    [JsonStringEnumMemberName("edit_requires_prior_read")] EditRequiresPriorRead,
+    [JsonStringEnumMemberName("file_changed_since_read")] FileChangedSinceRead,
+    [JsonStringEnumMemberName("prior_read_verification_failed")] PriorReadVerificationFailed,
+    [JsonStringEnumMemberName("target_not_regular_file")] TargetNotRegularFile,
+    [JsonStringEnumMemberName("notebook_edit_failure")] NotebookEditFailure,
+    [JsonStringEnumMemberName("notebook_invalid_json")] NotebookInvalidJson,
+    [JsonStringEnumMemberName("notebook_cell_not_found")] NotebookCellNotFound,
+    [JsonStringEnumMemberName("glob_execution_error")] GlobExecutionError,
+    [JsonStringEnumMemberName("grep_execution_error")] GrepExecutionError,
+    [JsonStringEnumMemberName("ls_execution_error")] LsExecutionError,
+    [JsonStringEnumMemberName("path_is_not_a_directory")] PathIsNotADirectory,
+    [JsonStringEnumMemberName("mcp_tool_error")] McpToolError,
+    [JsonStringEnumMemberName("memory_tool_execution_error")] MemoryToolExecutionError,
+    [JsonStringEnumMemberName("shell_execute_error")] ShellExecuteError,
+    [JsonStringEnumMemberName("discovered_tool_execution_error")] DiscoveredToolExecutionError,
+    [JsonStringEnumMemberName("web_fetch_no_url_in_prompt")] WebFetchNoUrlInPrompt,
+    [JsonStringEnumMemberName("web_fetch_fallback_failed")] WebFetchFallbackFailed,
+    [JsonStringEnumMemberName("web_fetch_processing_error")] WebFetchProcessingError,
+    [JsonStringEnumMemberName("web_search_rate_limited")] WebSearchRateLimited,
+    [JsonStringEnumMemberName("web_search_backend_failed")] WebSearchBackendFailed,
+    [JsonStringEnumMemberName("web_search_no_results")] WebSearchNoResults,
+    [JsonStringEnumMemberName("web_search_no_search_performed")] WebSearchNoSearchPerformed,
+    [JsonStringEnumMemberName("output_truncated")] OutputTruncated,
+    [JsonStringEnumMemberName("task_stop_not_found")] TaskStopNotFound,
+    [JsonStringEnumMemberName("task_stop_not_running")] TaskStopNotRunning,
+    [JsonStringEnumMemberName("task_stop_not_cancellable")] TaskStopNotCancellable,
+    [JsonStringEnumMemberName("task_stop_internal_error")] TaskStopInternalError,
+    [JsonStringEnumMemberName("send_message_not_found")] SendMessageNotFound,
+    [JsonStringEnumMemberName("send_message_not_running")] SendMessageNotRunning,
+}

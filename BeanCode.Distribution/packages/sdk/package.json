@@ -1,0 +1,42 @@
+{
+  "name": "@beancode/sdk",
+  "version": "0.1.0",
+  "description": "BeanCode: a coding agent for your terminal, and a TypeScript SDK to run it from your code.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "beancode": "bin/beancode.js"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm run build"
+  },
+  "optionalDependencies": {
+    "@beancode/cli-darwin-arm64": "0.1.0",
+    "@beancode/cli-darwin-x64": "0.1.0",
+    "@beancode/cli-linux-x64": "0.1.0",
+    "@beancode/cli-linux-arm64": "0.1.0",
+    "@beancode/cli-win32-x64": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+npm-out/
+test-kit/
+.local-install/
+packages/sdk/dist/
+*.tgz
+
+# The SDK's launcher is source, unlike .NET bin/ folders the repository ignores.
+!packages/sdk/bin/

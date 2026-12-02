@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The build tool that makes the BeanCode installers (see Program.cs for the commands). It is not part of BeanCode.sln: it builds the product,
+    it is not shipped with it.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>14</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <RootNamespace>BeanCode.Installation</RootNamespace>
+    <!-- build/ and out/ hold hundreds of megabytes of installer output; macos/ holds installer templates, not C#. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);build/**;out/**;macos/**</DefaultItemExcludes>
+  </PropertyGroup>
+
+</Project>
