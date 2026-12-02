@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>BeanCode.Harness.Providers</RootNamespace>
+    <AssemblyName>BeanCode.Harness.Providers</AssemblyName>
+    <!-- The runtime serializes its own small types with reflection; the trim analyzer on the device builds would flag every call. -->
+    <NoWarn>$(NoWarn);IL2026;IL2067;IL2072;IL2075;IL3050</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Core/BeanCode.Harness.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="BeanCode.Sdk" />
+    <InternalsVisibleTo Include="BeanCode.Harness.Core" />
+    <InternalsVisibleTo Include="BeanCode.Harness.Tools" />
+    <InternalsVisibleTo Include="BeanCode.Harness.EssentialsAI" />
+    <InternalsVisibleTo Include="BeanCode.Harness.Mcp" />
+    <InternalsVisibleTo Include="BeanCode.Harness.VectorMemory" />
+    <InternalsVisibleTo Include="BeanCode.Harness.Skills" />
+    <InternalsVisibleTo Include="BeanCode.Cli" />
+    <InternalsVisibleTo Include="BeanCode.Tests" />
+  </ItemGroup>
+
+</Project>

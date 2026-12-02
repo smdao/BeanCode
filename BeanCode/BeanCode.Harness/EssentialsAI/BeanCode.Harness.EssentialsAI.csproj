@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Directory.Build.props sets one TargetFramework; this project builds several. -->
+    <TargetFramework></TargetFramework>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <!-- Apple builds bring the on-device Apple Intelligence model; net10.0 serves every other platform. -->
+    <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('osx'))">$(TargetFrameworks);net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
+    <!-- A command line build (BeanCode.Cli) needs only net10.0. -->
+    <TargetFrameworks Condition="'$(BeanCodeCliBuild)' == 'true'">net10.0</TargetFrameworks>
+    <!-- The macOS command line (BeanCode.Cli with Apple Intelligence) needs only net10.0-macos. -->
+    <TargetFrameworks Condition="'$(BeanCodeMacOSBuild)' == 'true'">net10.0-macos</TargetFrameworks>
+    <SupportedOSPlatformVersion Condition="'$(BeanCodeMacOSBuild)' == 'true'">26.0</SupportedOSPlatformVersion>
+    <RootNamespace>BeanCode.Harness.EssentialsAI</RootNamespace>
+    <AssemblyName>BeanCode.Harness.EssentialsAI</AssemblyName>
+    <!-- The runtime serializes its own small types with reflection; the trim analyzer on the device builds would flag every call. -->
+    <NoWarn>$(NoWarn);IL2026;IL2067;IL2072;IL2075;IL3050</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Core/BeanCode.Harness.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.AI" Version="10.11.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="BeanCode.Sdk" />
+    <InternalsVisibleTo Include="BeanCode.Harness.Core" />
+    <InternalsVisibleTo Include="BeanCode.Harness.Tools" />
+    <InternalsVisibleTo Include="BeanCode.Harness.Providers" />
+    <InternalsVisibleTo Include="BeanCode.Harness.Mcp" />
+    <InternalsVisibleTo Include="BeanCode.Harness.VectorMemory" />
+    <InternalsVisibleTo Include="BeanCode.Harness.Skills" />
+    <InternalsVisibleTo Include="BeanCode.Cli" />
+    <InternalsVisibleTo Include="BeanCode.Tests" />
+  </ItemGroup>
+
+  <!-- Microsoft.Maui.Essentials.AI: the on-device model of each platform (Apple Intelligence, Gemini Nano, Phi Silica). -->
+  <ItemGroup Condition="'$([MSBuild]::GetTargetPlatformIdentifier($(TargetFramework)))' != ''">
+    <PackageReference Include="Microsoft.Maui.Essentials.AI" Version="10.0.50-preview.1.26158.1" />
+  </ItemGroup>
+
+</Project>

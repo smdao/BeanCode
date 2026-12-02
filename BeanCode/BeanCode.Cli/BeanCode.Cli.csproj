@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>BeanCode.Cli</RootNamespace>
+    <AssemblyName>BeanCode.Cli</AssemblyName>
+  </PropertyGroup>
+
+  <!--
+    The macOS build (dotnet build -p:BeanCodeMacOSBuild=true) can use Apple Intelligence (Foundation Models, macOS 26 or later) (model apple-intelligence).
+    It is a plain command-line program, not an app bundle.
+  -->
+  <PropertyGroup Condition="'$(BeanCodeMacOSBuild)' == 'true'">
+    <TargetFramework>net10.0-macos</TargetFramework>
+    <SupportedOSPlatformVersion>26.0</SupportedOSPlatformVersion>
+    <RuntimeIdentifier>osx-arm64</RuntimeIdentifier>
+    <ApplicationId>dev.beancode.cli</ApplicationId>
+    <ApplicationTitle>BeanCode</ApplicationTitle>
+    <NoWarn>$(NoWarn);IL2026;IL2067;IL2072;IL2075;IL3050</NoWarn>
+  </PropertyGroup>
+
+  <!-- Like BeanBot, the command line uses BeanCode through the SDK only. -->
+  <ItemGroup>
+    <ProjectReference Include="..\BeanCode.Sdk\BeanCode.Sdk.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="BeanCode.Tests" />
+  </ItemGroup>
+
+</Project>

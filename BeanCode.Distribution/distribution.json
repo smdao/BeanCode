@@ -1,0 +1,34 @@
+{
+  "scope": "@beancode",
+  "sdkPackage": "sdk",
+  "binaryName": "beancode",
+  "cliProject": "../BeanCode/BeanCode.Cli/BeanCode.Cli.csproj",
+  "platforms": [
+    {
+      "rid": "osx-arm64",
+      "os": "darwin",
+      "cpu": "arm64",
+      "appleIntelligence": true
+    },
+    {
+      "rid": "osx-x64",
+      "os": "darwin",
+      "cpu": "x64"
+    },
+    {
+      "rid": "linux-x64",
+      "os": "linux",
+      "cpu": "x64"
+    },
+    {
+      "rid": "linux-arm64",
+      "os": "linux",
+      "cpu": "arm64"
+    },
+    {
+      "rid": "win-x64",
+      "os": "win32",
+      "cpu": "x64"
+    }
+  ]
+}

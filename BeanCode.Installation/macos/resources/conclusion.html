@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { font: 13px -apple-system, "Helvetica Neue", sans-serif; line-height: 1.5; }
+  h1 { font-size: 18px; margin: 0 0 12px; }
+  pre, code { font: 12px ui-monospace, Menlo, monospace; }
+  code { background: rgba(127,127,127,.15); padding: 1px 4px; border-radius: 3px; }
+  pre { background: rgba(127,127,127,.15); padding: 8px 10px; border-radius: 4px; white-space: pre-wrap; }
+  .note { color: #888; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>@PRODUCT@ is installed</h1>
+<p>Open <b>Terminal</b>, go to a project folder and run:</p>
+<pre>@COMMAND@</pre>
+<p>To choose a model, create <code>~/.beancode/settings.json</code>, for example for a local Ollama server:</p>
+<pre>{ "provider": "openai-compatible", "baseUrl": "http://localhost:11434/v1", "model": "gpt-oss:20b" }</pre>
+<p>Run <code>@COMMAND@ --help</code> for every option.</p>
+<p class="note">To uninstall: <code>sudo @INSTALL_DIR@/uninstall.sh</code><br>
+If you also installed @PRODUCT@ with npm, the command that comes first on your PATH wins (<code>which -a @COMMAND@</code> shows both).</p>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "beancode-distribution",
+  "private": true,
+  "description": "Builds, packs and publishes BeanCode to npm: @beancode/sdk (TypeScript SDK + the beancode command) and one CLI package per platform.",
+  "type": "module",
+  "workspaces": [
+    "packages/sdk"
+  ],
+  "scripts": {
+    "build:sdk": "npm run build --workspace packages/sdk",
+    "build:binaries": "node scripts/build-binaries.mjs",
+    "build:binary:current": "node scripts/build-binaries.mjs --current",
+    "pack": "node scripts/pack-platforms.mjs",
+    "version:set": "node scripts/set-version.mjs",
+    "smoke": "node scripts/smoke-test.mjs",
+    "kit": "node scripts/make-test-kit.mjs",
+    "setup": "node scripts/setup.mjs",
+    "try": "node scripts/try-local.mjs",
+    "try:remove": "node kit/install.mjs --uninstall",
+    "release": "npm run build:sdk && npm run build:binaries && npm run pack && node scripts/publish.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

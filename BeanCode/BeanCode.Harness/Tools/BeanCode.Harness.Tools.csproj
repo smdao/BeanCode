@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Directory.Build.props sets one TargetFramework; this project builds several. -->
+    <TargetFramework></TargetFramework>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <!-- One build per app platform, so a phone build can leave out what only a computer can use (BeanCode.Shell). -->
+    <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('osx'))">$(TargetFrameworks);net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
+    <TargetFrameworks Condition="!$([MSBuild]::IsOSPlatform('linux'))">$(TargetFrameworks);net10.0-android</TargetFrameworks>
+    <!-- A command line build (BeanCode.Cli) needs only net10.0. -->
+    <TargetFrameworks Condition="'$(BeanCodeCliBuild)' == 'true'">net10.0</TargetFrameworks>
+    <!-- The macOS command line (BeanCode.Cli with Apple Intelligence) needs only net10.0-macos. -->
+    <TargetFrameworks Condition="'$(BeanCodeMacOSBuild)' == 'true'">net10.0-macos</TargetFrameworks>
+    <SupportedOSPlatformVersion Condition="'$(BeanCodeMacOSBuild)' == 'true'">26.0</SupportedOSPlatformVersion>
+    <RootNamespace>BeanCode.Harness.Tools</RootNamespace>
+    <AssemblyName>BeanCode.Harness.Tools</AssemblyName>
+    <!-- The runtime serializes its own small types with reflection; the trim analyzer on the device builds would flag every call. -->
+    <NoWarn>$(NoWarn);IL2026;IL2067;IL2072;IL2075;IL3050;MCP9007</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Core/BeanCode.Harness.Core.csproj" />
+    <ProjectReference Include="../VectorMemory/BeanCode.Harness.VectorMemory.csproj" />
+    <ProjectReference Include="../Skills/BeanCode.Harness.Skills.csproj" />
+    <ProjectReference Include="../Mcp/BeanCode.Harness.Mcp.csproj" />
+  </ItemGroup>
+
+  <!--
+    BeanCode.Shell (run_shell_command) is built into the computer builds only: net10.0 (the command line, Windows, Linux), Mac Catalyst and macOS.
+    A phone cannot run commands, so the iOS and Android builds have no shell code and no shell tool at all.
+  -->
+  <PropertyGroup Condition="'$([MSBuild]::GetTargetPlatformIdentifier($(TargetFramework)))' == '' or '$([MSBuild]::GetTargetPlatformIdentifier($(TargetFramework)))' == 'maccatalyst' or '$([MSBuild]::GetTargetPlatformIdentifier($(TargetFramework)))' == 'macos'">
+    <BeanCodeShell>true</BeanCodeShell>
+    <DefineConstants>$(DefineConstants);BEANCODE_SHELL</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(BeanCodeShell)' == 'true'">
+    <ProjectReference Include="../../BeanCode.Shell/BeanCode.Shell.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AngleSharp" Version="1.8.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="BeanCode.Sdk" />
+    <InternalsVisibleTo Include="BeanCode.Harness.Core" />
+    <InternalsVisibleTo Include="BeanCode.Harness.Providers" />
+    <InternalsVisibleTo Include="BeanCode.Harness.EssentialsAI" />
+    <InternalsVisibleTo Include="BeanCode.Harness.Mcp" />
+    <InternalsVisibleTo Include="BeanCode.Harness.VectorMemory" />
+    <InternalsVisibleTo Include="BeanCode.Harness.Skills" />
+    <InternalsVisibleTo Include="BeanCode.Cli" />
+    <InternalsVisibleTo Include="BeanCode.Tests" />
+  </ItemGroup>
+
+</Project>
