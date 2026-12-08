@@ -92,6 +92,84 @@ agent choose. These are built in:
 
 [Use it as a library](BeanCode/README.md#use-it-as-a-library) · [In a .NET MAUI app](BeanCode/README.md#use-it-in-a-net-maui-app)
 
+## Model providers
+
+BeanCode works with many LLM services through one protocol, the OpenAI-compatible chat completions API. Point it at a server
+with a base URL, a model name and, for a server that is not on your machine, an API key. On a Mac it can also use Apple
+Intelligence.
+
+| Provider | Base URL | API key |
+|---|---|---|
+| LM Studio | `http://localhost:1234/v1` (the default) | Not needed |
+| Ollama | `http://localhost:11434/v1` | Not needed |
+| vLLM | `http://localhost:8000/v1` | Not needed, unless your server asks for one |
+| OpenAI | `https://api.openai.com/v1` | Required |
+| OpenRouter | `https://openrouter.ai/api/v1` | Required |
+| Apple Intelligence | None: `--model apple-intelligence` (macOS build) | Not needed |
+
+The URLs above are each product's usual address; change the host or port if yours differs. Other services with an
+OpenAI-compatible endpoint are set up the same way. The model you choose needs to support tool calling to work with files and
+commands. APIs of another shape, such as the native Anthropic or Gemini APIs, are not supported by the `beancode` command.
+
+Pick a provider for one run:
+
+```bash
+beancode --base-url http://localhost:11434/v1 --model gpt-oss:20b
+```
+
+Or with environment variables:
+
+```bash
+export OPENAI_BASE_URL=https://api.openai.com/v1
+export OPENAI_MODEL=<model-name>
+export OPENAI_API_KEY=<your-key>
+beancode
+```
+
+`OPENAI_API_KEY` goes to whichever base URL is in use, so unset it, or pass `--api-key`, before pointing at another server.
+To keep a default, put `provider`, `baseUrl` and `model` in `~/.beancode/settings.json`: see
+[Choose a model](BeanCode/README.md#choose-a-model).
+
+In the library, `AgentModels.FirstAvailable` takes several models in order of preference, and `ChatClient` accepts any
+`Microsoft.Extensions.AI` `IChatClient`, so an app can bring a client for another API.
+
+## Apple Intelligence
+
+BeanCode can run on Apple's on-device model, so it needs no server and no API key.
+
+**You need** an Apple silicon Mac on macOS 26 or later with Apple Intelligence turned on, and the Apple Intelligence edition of
+BeanCode. The portable build uses OpenAI-compatible servers only.
+
+**Get the edition** in one of these ways. Building it needs a Mac with Xcode and the .NET `macos` workload
+(`dotnet workload install macos`).
+
+- **macOS installer:** the `.pkg` from [`BeanCode.Installation`](BeanCode.Installation/README.md) includes it, unless it was
+  built with `--skip-apple-app`.
+- **npm packages:** those built on a Mac include it for Apple silicon, and `beancode` runs it on macOS 26 or later.
+- **From source:**
+
+```bash
+cd BeanCode
+dotnet build BeanCode.Cli -c Release -p:BeanCodeMacOSBuild=true
+```
+
+**Use it** by leaving the model unset, or by naming it:
+
+```bash
+beancode --model apple-intelligence
+```
+
+**What is different** with its small context window (about 4K tokens):
+
+- Tools are loaded only when needed.
+- `/init` runs the shorter `/init-compact`.
+- One linked session works at a time, and helper agents use the same model.
+
+Expect it to suit short, focused tasks; for larger work, use a server with a bigger context window.
+
+Apps built on the library can use it on macOS, iOS and Mac Catalyst 26 or later. It comes from
+`Microsoft.Maui.Essentials.AI`, which is a preview package.
+
 ## Commands
 
 Type these in the interactive interface. `/help` lists them, and `/NAME TASK` runs a skill or a custom command.
