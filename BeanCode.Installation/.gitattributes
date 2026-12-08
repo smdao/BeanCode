@@ -1,0 +1,3 @@
+# The installer and its checksum are committed as they are (no line-ending conversion, no text diff).
+*.pkg binary
+SHA256SUMS.txt -text

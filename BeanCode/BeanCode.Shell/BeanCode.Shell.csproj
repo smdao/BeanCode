@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>BeanCode.Shell</RootNamespace>
+    <AssemblyName>BeanCode.Shell</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BeanCode.Harness\Core\BeanCode.Harness.Core.csproj" />
+  </ItemGroup>
+</Project>

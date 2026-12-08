@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The installer for @PRODUCT@ @VERSION@: one .pkg for every Mac. It installs core and the platform package for this Mac's processor. -->
+<installer-gui-script minSpecVersion="2">
+  <title>@PRODUCT@ @VERSION@</title>
+  <welcome file="welcome.html" mime-type="text/html"/>
+  <conclusion file="conclusion.html" mime-type="text/html"/>
+  <options customize="never" require-scripts="false" hostArchitectures="x86_64,arm64"/>
+  <domains enable_localSystem="true" enable_anywhere="false" enable_currentUserHome="false"/>
+  <volume-check>
+    <allowed-os-versions>
+      <os-version min="@MIN_OS@"/>
+    </allowed-os-versions>
+  </volume-check>
+
+  <script><![CDATA[
+    // True on Apple silicon, even when the installer itself runs under Rosetta.
+    function appleSilicon() {
+      return system.sysctl('hw.optional.arm64') == 1;
+    }
+  ]]></script>
+
+  <choices-outline>
+    <line choice="core"/>
+    <line choice="cli-arm64"/>
+    <line choice="cli-x64"/>
+  </choices-outline>
+
+  <choice id="core" title="@PRODUCT@" visible="false">
+    <pkg-ref id="@IDENTIFIER@.core"/>
+  </choice>
+  <choice id="cli-arm64" title="@PRODUCT@ for Apple silicon" visible="false" start_selected="appleSilicon()" selected="appleSilicon()">
+    <pkg-ref id="@IDENTIFIER@.cli-arm64"/>
+  </choice>
+  <choice id="cli-x64" title="@PRODUCT@ for Intel" visible="false" start_selected="!appleSilicon()" selected="!appleSilicon()">
+    <pkg-ref id="@IDENTIFIER@.cli-x64"/>
+  </choice>
+
+  <pkg-ref id="@IDENTIFIER@.core" version="@VERSION@" onConclusion="none">core.pkg</pkg-ref>
+  <pkg-ref id="@IDENTIFIER@.cli-arm64" version="@VERSION@" onConclusion="none">cli-arm64.pkg</pkg-ref>
+  <pkg-ref id="@IDENTIFIER@.cli-x64" version="@VERSION@" onConclusion="none">cli-x64.pkg</pkg-ref>
+</installer-gui-script>

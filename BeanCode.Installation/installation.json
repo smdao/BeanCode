@@ -1,0 +1,20 @@
+{
+  "productName": "BeanCode",
+  "version": "0.1.6",
+  "identifier": "dev.beancode.installer",
+  "command": "beancode",
+  "cliProject": "../BeanCode/BeanCode.Cli/BeanCode.Cli.csproj",
+  "macos": {
+    "installDir": "/usr/local/beancode",
+    "binDir": "/usr/local/bin",
+    "minimumSystemVersion": "14.0",
+    "platforms": ["osx-arm64", "osx-x64"],
+    "appleIntelligencePlatform": "osx-arm64",
+    "icon": "../../Images/beancode.png"
+  },
+  "signing": {
+    "application": "",
+    "installer": "",
+    "notaryProfile": ""
+  }
+}

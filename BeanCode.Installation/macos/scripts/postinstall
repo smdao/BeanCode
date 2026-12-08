@@ -1,0 +1,19 @@
+#!/bin/sh
+# Runs as root after the core package is installed: makes ~/.beancode for the person logged in, as that person, so BeanCode can
+# write to it. An existing one is left as it is. Never fails the installation: without it, BeanCode makes the folder when needed.
+
+# The owner of the console is who is at the Mac; root or nobody means no one is logged in (a remote or managed install).
+user="$(stat -f %Su /dev/console 2>/dev/null)"
+case "$user" in
+  "" | root | loginwindow | _mbsetupuser) exit 0 ;;
+esac
+
+home="$(dscl . -read "/Users/$user" NFSHomeDirectory 2>/dev/null | sed -n 's/^NFSHomeDirectory: //p')"
+[ -n "$home" ] && [ -d "$home" ] || exit 0
+
+folder="$home/.beancode"
+if [ ! -e "$folder" ] && [ ! -L "$folder" ]; then
+  # sudo -u: the folder belongs to the person, not to root. Only they can read it (settings.json can hold an API key).
+  sudo -u "$user" mkdir -m 700 "$folder" || echo "could not create $folder" >&2
+fi
+exit 0

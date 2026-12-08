@@ -1,0 +1,8 @@
+#!/bin/sh
+# Runs as root before this platform package is installed: removes the previous version's files for this platform, so files that a
+# newer version no longer ships do not linger. Only ever touches @INSTALL_DIR@/osx-*.
+dir="@CLEAN_DIR@"
+case "$dir" in
+  @INSTALL_DIR@/osx-*) rm -rf "$dir" ;;
+esac
+exit 0
